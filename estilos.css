@@ -272,10 +272,11 @@ body {
     transform: translateY(0);
 }
 
+
 /* SECCIÓN PERSONAJES */
 
 .seccion-personajes {
-    padding: 0 40px;
+    padding: 0;
     text-align: center;
 }
 
@@ -286,14 +287,31 @@ body {
 }
 
 .contenedor-personajes {
-    max-width: 1100px;
-    margin: 0 auto;
+    display: flex;
+    width: 100%;
 }
 
-.contenedor-personajes img {
+.personaje {
+    position: relative;
+    width: 33.333333%;
+}
+
+.personaje img {
     display: block;
     width: 100%;
     height: auto;
+}
+
+.personaje .imagen-hover {
+    display: none;
+}
+
+.personaje:hover .imagen-normal {
+    display: none;
+}
+
+.personaje:hover .imagen-hover {
+    display: block;
 }
 
 /* SECCIÓN EQUIPO Y GALERÍA DE POLAROIDS */
@@ -375,4 +393,150 @@ body {
     .sinopsis {
         font-size: 15px;
     }
+}
+
+/* AJUSTES RESPONSIVE - CELULARES */
+
+@media (max-width: 700px) {
+
+    /* PORTADA */
+    .portada {
+        padding: 25px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .encabezado {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .navegacion {
+        justify-content: center;
+    }
+
+    .contenido-portada {
+        width: 100%;
+    }
+
+    .titulo-accion {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .titulo {
+        width: 75%;
+        max-width: 350px;
+    }
+
+    .boton-patrocinio {
+        font-size: 16px;
+        padding: 17px 22px;
+        max-width: 280px;
+    }
+
+    .pie-portada {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    /* VIDEO Y SINOPSIS */
+    .seccion-pelicula {
+        padding: 70px 20px;
+        text-align: center;
+    }
+
+    .contenedor-video video {
+        width: 90%;
+    }
+
+    .sinopsis {
+        width: 90%;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    /* PERSONAJES */
+    .seccion-personajes {
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .contenedor-personajes {
+        width: 85%;
+    }
+
+    /* GALERÍA DE FOTOGRAFÍAS */
+    .galeria {
+        padding: 70px 20px;
+        text-align: center;
+    }
+
+    .contenedor-fotos {
+        columns: 1;
+        max-width: 85%;
+        margin: 0 auto;
+    }
+
+    .foto {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    /* EQUIPO */
+    .seccion-equipo {
+        text-align: center;
+    }
+
+    .seccion-equipo h2 {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .ayuda-tendedero {
+        text-align: center;
+    }
+
+    .pista-creditos {
+        width: max-content;
+    }
+
+    .pista-creditos img {
+        flex: 0 0 88vw;
+        width: 88vw;
+    }
+}
+
+/* VERSIONES DEL CARRUSEL */
+
+.pista-creditos-movil {
+    display: none;
+}
+
+/* VERSION MOVIL */
+
+@media (max-width: 700px) {
+
+    .pista-creditos-escritorio {
+        display: none;
+    }
+
+    .pista-creditos-movil {
+        display: flex;
+    }
+
+    .galeria-creditos {
+        scroll-snap-type: x mandatory;
+    }
+
+    .pista-creditos-movil img {
+        scroll-snap-align: start;
+    }
+
 }
