@@ -170,25 +170,27 @@ height: 100svh;
         padding: 25px;
     }
 
-  .titulo-accion {
+ .titulo-accion {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
     width: 100%;
 }
 
 .titulo {
     width: 65%;
-    max-width: 300px;
+    max-width: 260px;
     height: auto;
+    margin: 0 auto;
 }
 
 .boton-patrocinio {
-    width: 230px;
-    max-width: 75%;
-    flex-shrink: 1;
+    width: 180px;
+    max-width: 55%;
+    flex-shrink: 0;
+    margin-left: 0;
 }
 
     .titulo {
