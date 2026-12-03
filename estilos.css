@@ -18,6 +18,12 @@ body * {
 
 body {
     background-color: #eee7d9;
+
+    background-image: url("fondo.jpg");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% auto;
+
     color: #29251f;
     font-family: "nitti-typewriter-normal", sans-serif;
     font-weight: 400;
@@ -33,7 +39,33 @@ body {
     justify-content: space-between;
     position: relative;
     overflow: hidden;
+height: 100vh;
+height: 100svh;
+/* IMAGEN SUPERPUESTA DE LA PORTADA */
 
+.imagen-portada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.imagen-portada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* CONTENIDO POR ENCIMA DE LA IMAGEN */
+
+.portada > *:not(.imagen-portada) {
+    position: relative;
+    z-index: 1;
+}
 }
 
 .encabezado {
@@ -66,8 +98,8 @@ body {
 
 .boton-patrocinio {
     display: block;
-    position: relative;
-    width: 300px;
+    position: center;
+    width: 400px;
     aspect-ratio: 3 / 1;
     flex-shrink: 0;
 }
@@ -302,17 +334,49 @@ body {
     height: auto;
 }
 
+
 .personaje .imagen-hover {
     display: none;
 }
 
-.personaje:hover .imagen-normal {
+/* COMPUTADORA: CAMBIO AL PASAR EL CURSOR */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .personaje:hover .imagen-normal {
+        display: none;
+    }
+
+    .personaje:hover .imagen-hover {
+        display: block;
+    }
+
+}
+
+/* CELULARES: IMAGEN AL TOCAR */
+
+.personaje.activo .imagen-normal {
     display: none;
 }
 
-.personaje:hover .imagen-hover {
+.personaje.activo .imagen-hover {
     display: block;
 }
+
+/* ADAPTACIÓN VERTICAL PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .contenedor-personajes {
+        flex-direction: column;
+    }
+
+    .personaje {
+        width: 100%;
+    }
+
+}
+
 
 /* SECCIÓN EQUIPO Y GALERÍA DE POLAROIDS */
 
@@ -352,7 +416,25 @@ body {
     display: flex;
     width: max-content;
 }
+/* VISIBILIDAD DE VERSIONES DEL CARRUSEL */
 
+/* ESCRITORIO */
+.pista-creditos-movil {
+    display: none;
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+
+    .pista-creditos-escritorio {
+        display: none;
+    }
+
+    .pista-creditos-movil {
+        display: flex;
+    }
+
+}
 .pista-creditos img {
     display: block;
     flex: 0 0 100vw;
@@ -539,4 +621,206 @@ body {
         scroll-snap-align: start;
     }
 
+}
+
+/* CONTROL DEFINITIVO DE VERSIONES DE CRÉDITOS */
+
+/* POR DEFECTO: ESCRITORIO */
+.galeria-creditos > .pista-creditos-escritorio {
+    display: flex;
+}
+
+.galeria-creditos > .pista-creditos-movil {
+    display: none;
+}
+
+/* EN CELULARES: SOLO VERSIÓN MÓVIL */
+@media (max-width: 700px) {
+
+    .galeria-creditos > .pista-creditos-escritorio {
+        display: none;
+    }
+
+    .galeria-creditos > .pista-creditos-movil {
+        display: flex;
+    }
+
+}
+
+/* SECCIÓN DE PATROCINIO */
+
+.seccion-patrocinio {
+    padding: 100px 40px;
+    text-align: center;
+}
+
+.seccion-patrocinio h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.texto-patrocinio {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 45px;
+}
+
+.contenedor-formulario {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.contenedor-formulario iframe {
+    display: block;
+    width: 100%;
+    height: 1150px;
+    border: none;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .seccion-patrocinio {
+        padding: 75px 20px;
+    }
+
+    .seccion-patrocinio h2 {
+        font-size: 27px;
+    }
+
+    .contenedor-formulario iframe {
+        height: 1250px;
+    }
+
+}
+
+/* FORMULARIO DE PATROCINIO */
+
+.seccion-patrocinio {
+    padding: 100px 40px;
+    text-align: center;
+}
+
+.seccion-patrocinio h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.texto-patrocinio {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 65px;
+}
+
+.formulario-patrocinio {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.formulario-patrocinio h3 {
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.campo-formulario {
+    margin-bottom: 35px;
+}
+
+.campo-formulario label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.campo-formulario input,
+.campo-formulario textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #29251f;
+    background: rgba(238, 231, 217, 0.65);
+    color: #29251f;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    border-radius: 0;
+}
+
+.campo-formulario input:focus,
+.campo-formulario textarea:focus {
+    border-width: 2px;
+}
+
+.campo-formulario textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.separador-formulario {
+    border-top: 1px solid #29251f;
+    margin: 55px 0;
+}
+
+@media (max-width: 700px) {
+
+    .seccion-patrocinio {
+        padding: 75px 25px;
+    }
+
+    .seccion-patrocinio h2 {
+        font-size: 27px;
+    }
+
+    .texto-patrocinio {
+        margin-bottom: 45px;
+    }
+
+}
+
+/* BOTÓN DE ENVÍO */
+
+.boton-enviar {
+    display: block;
+    margin: 45px auto 0;
+    padding: 22px 40px;
+    background-color: #29251f;
+    color: #eee7d9;
+    border: none;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton-enviar:hover {
+    background-color: #c5a96b;
+    color: #29251f;
+}
+
+/* CENTRAR NAVEGACIÓN EN COMPUTADORA */
+
+@media (min-width: 701px) {
+
+    .encabezado {
+        position: relative;
+    }
+
+    .navegacion {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+}
+.boton-patrocinio.activo::before {
+    opacity: 0;
+}
+
+.boton-patrocinio.activo::after {
+    opacity: 1;
 }

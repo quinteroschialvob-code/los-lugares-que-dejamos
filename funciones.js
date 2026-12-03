@@ -65,13 +65,11 @@ if (galeria) {
 
     });
 
-
     galeria.addEventListener("pointermove", (evento) => {
 
         if (!presionado) return;
 
         const ahora = performance.now();
-
         const distancia = evento.clientX - inicioX;
 
         galeria.scrollLeft = scrollInicial - distancia;
@@ -79,16 +77,13 @@ if (galeria) {
         const tiempo = ahora - ultimoTiempo;
 
         if (tiempo > 0) {
-
             velocidad = (evento.clientX - ultimaX) / tiempo;
-
         }
 
         ultimaX = evento.clientX;
         ultimoTiempo = ahora;
 
     });
-
 
     function terminarArrastre() {
 
@@ -112,9 +107,40 @@ if (galeria) {
 
     }
 
-
     galeria.addEventListener("pointerup", terminarArrastre);
 
     galeria.addEventListener("pointercancel", terminarArrastre);
+
+}
+
+
+/* CAMBIO DE PERSONAJES EN CELULARES */
+
+const personajes = document.querySelectorAll(".personaje");
+
+personajes.forEach((personaje) => {
+
+    personaje.addEventListener("click", () => {
+
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            return;
+        }
+
+        personaje.classList.toggle("activo");
+
+    });
+
+});
+/* CAMBIO DE IMAGEN DEL BOTÓN */
+
+const botonPatrocinio = document.querySelector("#boton-patrocinio");
+
+if (botonPatrocinio) {
+
+    botonPatrocinio.addEventListener("click", () => {
+
+        botonPatrocinio.classList.toggle("activo");
+
+    });
 
 }
