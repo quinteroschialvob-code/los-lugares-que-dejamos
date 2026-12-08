@@ -92,14 +92,14 @@ height: 100svh;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 55px;
+    gap: 35px;
     width: 85%;
 }
 
 .boton-patrocinio {
     display: block;
-    position: center;
-    width: 400px;
+    position: relative;
+    width: 1000px;
     aspect-ratio: 3 / 1;
     flex-shrink: 0;
 }
@@ -132,7 +132,6 @@ height: 100svh;
 .boton-patrocinio:hover::after {
     opacity: 1;
 }
-
 /* NAVEGACIÓN */
 
 .navegacion {
@@ -170,38 +169,37 @@ height: 100svh;
         padding: 25px;
     }
 
-/* PORTADA EN CELULARES */
+    .contenido-portada {
+        width: 100%;
+        text-align: left;
+    }
 
-.titulo-accion {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 10px;
-    width: 100%;
-}
-
-.titulo {
-    width: 30%;
-    max-width: 240px;
-    height: auto;
-    margin-left: 0;
-}
-
-.boton-patrocinio {
-    width: 140px;
-    max-width: 45%;
-    aspect-ratio: 3 / 1;
-    flex-shrink: 0;
-    margin-left: 0;
-}
+    .titulo-accion {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 30px;
+        width: 100%;
+        margin: 0;
+    }
 
     .titulo {
         width: 45%;
+        max-width: 200px;
+        height: auto;
+        margin-left: 0;
     }
 
     .boton-patrocinio {
+        display: block;
+        position: relative;
         width: 260px;
+        max-width: 100%;
+        aspect-ratio: 3 / 1;
+        flex-shrink: 0;
+        align-self: flex-start;
+        margin: 0;
     }
 
     .encabezado {
@@ -220,8 +218,8 @@ height: 100svh;
         flex-direction: column;
         align-items: flex-start;
     }
-}
 
+}
 /* GALERÍA DE FOTOGRAFÍAS */
 
 .galeria {
@@ -640,6 +638,12 @@ height: 100svh;
         scroll-snap-align: start;
     }
 
+    /* TAMAÑO DEL BOTÓN */
+    .boton-patrocinio {
+        width: 286px;
+        max-width: 286px;
+    }
+
 }
 
 /* CONTROL DEFINITIVO DE VERSIONES DE CRÉDITOS */
@@ -842,4 +846,170 @@ height: 100svh;
 
 .boton-patrocinio.activo::after {
     opacity: 1;
+}
+
+/* BOTONES DE PATROCINIO PARA MÓVILES */
+
+/* Ocultar las imágenes móviles en escritorio */
+.boton-movil,
+.boton-movil-hover {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    .titulo-accion {
+        align-items: flex-start;
+    }
+
+    .boton-patrocinio {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: 350px;
+        padding: 0;
+        margin: 0;
+        background: none;
+        line-height: 0;
+        flex-shrink: 0;
+    }
+
+    .boton-patrocinio .boton-movil {
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 1;
+        transition: opacity 0.2s ease;
+    }
+
+    .boton-patrocinio .boton-movil-hover {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .boton-patrocinio:hover .boton-movil {
+        opacity: 0;
+    }
+
+    .boton-patrocinio:hover .boton-movil-hover {
+        opacity: 1;
+    }
+}
+
+/* ELIMINAR DEFINITIVAMENTE EL DISEÑO ANTERIOR EN MÓVILES */
+
+@media (max-width: 700px) {
+
+    .boton-patrocinio {
+        background: none !important;
+        background-image: none !important;
+        color: transparent !important;
+        font-size: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .boton-patrocinio::before,
+    .boton-patrocinio::after {
+        content: none !important;
+        display: none !important;
+    }
+
+}
+
+/* CENTRADO DE PORTADA EN MÓVILES */
+
+@media (max-width: 700px) {
+
+    .contenido-portada {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .titulo-accion {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 25px;
+    }
+
+    .titulo {
+        display: block;
+        width: 70%;
+        max-width: 380px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .boton-patrocinio {
+        width: 60%;
+        max-width: 270px;
+        margin: 0 auto;
+        align-self: center;
+    }
+
+}
+
+/* PERSONAJES CENTRADOS EN MÓVILES */
+
+@media (max-width: 700px) {
+
+    .contenedor-personajes {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 0 auto;
+        gap: 20px;
+    }
+
+    .personaje {
+        width: 85%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .personaje img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+}
+
+/* TEXTOS DEL PIE DE PORTADA - ESCRITORIO */
+
+@media (min-width: 701px) {
+
+    .pie-portada p {
+        font-size: 17px;
+    }
+
+}
+
+/* TÍTULOS DE LA SECCIÓN EQUIPO - ESCRITORIO */
+
+@media (min-width: 701px) {
+
+    .seccion-equipo h2 {
+        text-align: center;
+        font-size: 40px;
+    }
+
+    .ayuda-tendedero {
+        text-align: center;
+        font-size: 17px;
+    }
+
 }
